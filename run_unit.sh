@@ -2,13 +2,16 @@
 set -euo pipefail
 
 # Build the autoqa image and run unit tests.
-# Optional overrides: AUTOQA_TEST_PATHS, AUTOQA_PYTEST_ARGS, PROJECT_ROOT
+# Optional overrides: HA_VERSION, PYTHON_VERSION, AUTOQA_TEST_PATHS,
+# AUTOQA_PYTEST_ARGS, PROJECT_ROOT
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="${PROJECT_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
 
 docker build \
   -t autoqa-unit \
+  --build-arg HA_VERSION="${HA_VERSION:-2026.1.3}" \
+  --build-arg PYTHON_VERSION="${PYTHON_VERSION:-3.13}" \
   -f "${SCRIPT_DIR}/Dockerfile.autoqa" \
   "${SCRIPT_DIR}"
 

@@ -247,6 +247,7 @@ From repo root:
 
 Optional overrides:
 
+- `HA_VERSION` / `PYTHON_VERSION` — build args for the autoqa image (defaults from `Dockerfile.autoqa`: `2026.1.3` / `3.13`). Must match the HA image version used by e2e so both modes run against the same HA.
 - `AUTOQA_TEST_PATHS` — override which paths are passed to pytest.
 - `AUTOQA_PYTEST_ARGS` — extra pytest args.
 - `PROJECT_ROOT` — override auto-detected project root.
@@ -254,6 +255,8 @@ Optional overrides:
 Examples:
 
 ```bash
+HA_VERSION=2026.12.2 PYTHON_VERSION=3.14 ./ha-test-kit/run_unit.sh
+
 AUTOQA_TEST_PATHS="custom_components/automation_run_switch/tests" ./ha-test-kit/run_unit.sh
 
 AUTOQA_PYTEST_ARGS="-k automation_run_switch -vv" ./ha-test-kit/run_unit.sh
@@ -270,7 +273,7 @@ From repo root:
 Optional overrides:
 
 ```bash
-HA_VERSION=2026.1.3 ./ha-test-kit/run_e2e.sh
+HA_VERSION=2026.12.2 PYTHON_VERSION=3.14 ./ha-test-kit/run_e2e.sh
 
 AUTOQA_TEST_PATHS="tests/test_e2e_dimmer_valve.py" ./ha-test-kit/run_e2e.sh
 

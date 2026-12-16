@@ -9,6 +9,7 @@ services:
       dockerfile: Dockerfile.autoqa
       args:
         HA_VERSION: ${HA_VERSION:-2025.1.3}
+        PYTHON_VERSION: ${PYTHON_VERSION:-3.13}
     volumes:
       - .:/work:ro
       - ha_config:/ha_config
@@ -39,6 +40,7 @@ services:
       dockerfile: Dockerfile.autoqa
       args:
         HA_VERSION: ${HA_VERSION:-2025.1.3}
+        PYTHON_VERSION: ${PYTHON_VERSION:-3.13}
     depends_on:
       - homeassistant
     volumes:
