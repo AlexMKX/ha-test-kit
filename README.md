@@ -67,7 +67,8 @@ Every unit and e2e run begins with two static checks, both enabled by default.
 Configuration lives in `ha-test-kit/pyproject.toml` under
 `[tool.ruff]` / `[tool.ruff.lint]` / `[tool.ruff.format]`. The rule
 set is `E, W, F, I, B, UP, N, SIM` with `E501` delegated to the
-formatter.
+formatter. The harness runs ruff with `--no-cache` because the project
+is mounted read-only.
 
 **vulture** (warnings-only): dead-code analysis on the same scope.
 Output is prefixed with `[vulture]` in stdout and never blocks the
