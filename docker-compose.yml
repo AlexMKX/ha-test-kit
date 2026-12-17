@@ -59,6 +59,7 @@ services:
       - AUTOQA_PYTEST_ARGS=${AUTOQA_PYTEST_ARGS:-}
       - AUTOQA_TEST_PATHS=${AUTOQA_TEST_PATHS:-}
       - AUTOQA_COVERAGE=${AUTOQA_COVERAGE:-true}
+      - AUTOQA_LINT=${AUTOQA_LINT:-true}
       - PYTHONUNBUFFERED=1
     networks:
       - e2e_network
