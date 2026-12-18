@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Run E2E tests via Docker Compose (ha-test-kit harness).
-# Optional overrides: HA_VERSION, AUTOQA_TEST_PATHS, AUTOQA_PYTEST_ARGS, PROJECT_ROOT
+# Optional overrides: HA_VERSION, PYTHON_VERSION, AUTOQA_TEST_PATHS, AUTOQA_PYTEST_ARGS, PROJECT_ROOT
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="${PROJECT_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"

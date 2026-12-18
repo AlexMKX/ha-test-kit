@@ -108,6 +108,8 @@ def _run_static_checks(work_dir: Path) -> None:
     candidate_targets = ["custom_components", "ha-test-kit/ha_test_kit"]
     targets = [t for t in candidate_targets if (work_dir / t).is_dir()]
 
+    # --no-cache: the project is mounted read-only (see run_unit.sh /
+    # docker-compose.yml), so ruff must not create .ruff_cache under work_dir.
     if _env_bool("AUTOQA_LINT", default=True):
         if not targets:
             _log("No lint targets found under /work; skipping ruff")
@@ -119,6 +121,7 @@ def _run_static_checks(work_dir: Path) -> None:
                     "-m",
                     "ruff",
                     "check",
+                    "--no-cache",
                     "--config",
                     str(pyproject),
                     *targets,
@@ -136,6 +139,7 @@ def _run_static_checks(work_dir: Path) -> None:
                     "ruff",
                     "format",
                     "--check",
+                    "--no-cache",
                     "--config",
                     str(pyproject),
                     *targets,
